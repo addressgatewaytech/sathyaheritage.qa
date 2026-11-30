@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sathya Heritage and Gifts</title>
+<meta name="description" content="Sathya Heritage and Gifts Trading, Qatar – traditional sarees, ethnic wear, brass kitchenware, dining, home décor and corporate gifting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, unhurried, elegant – a family heritage store, not a mall.
+   IDEA: a silk saree laid out – deep green body, woven gold temple border between every section.
+   PICTURE: the brass décor still life, large and lit, framed like a shop window.
+   COLOUR and TYPE: temple green, ivory silk, brass gold accent; Marcellus (carved-stone lettering) + Jost.
+   LAYOUT: full-bleed green hero, then collections as two "aisles" (textiles, brass), gifting, story, enquiry. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#faf6ee,#0d1a15);--ink:light-dark(#1c231f,#efe8da);--soft:light-dark(#5b625c,#b7b0a2);
+ --green:light-dark(#163d31,#0f2c23);--green2:light-dark(#1f5242,#173d31);--gold:light-dark(#a87a22,#d6aa55);
+ --card:light-dark(#fff,#132620);--line:light-dark(#e6dccb,#24392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px)}
+h3{font-size:24px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+/* woven temple border */
+.border{height:22px;background:
+ linear-gradient(135deg,var(--gold) 25%,transparent 25%) -11px 0/22px 22px,
+ linear-gradient(225deg,var(--gold) 25%,transparent 25%) -11px 0/22px 22px,
+ var(--green);border-block:3px solid var(--gold)}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--green) 94%,transparent);backdrop-filter:blur(8px);color:#f4ead6}
+.nav{display:flex;align-items:center;gap:20px;padding:12px max(5vw,18px);max-width:1340px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo span{font:22px Marcellus,serif;letter-spacing:.02em}
+.logo small{display:block;font:12px Jost,sans-serif;color:#d8c18f;margin-top:-3px}
+.nav nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
+.nav nav a:hover,.nav nav a:focus-visible{background:#ffffff1a}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1b1407;font-weight:600;text-decoration:none;border:0;font:600 16px Jost,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 30%,var(--green2),var(--green));color:#f4ead6}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);color:#fbf3e1}
+.hero p{font-size:19px;color:#dccfb4;max-width:50ch;margin:22px 0 30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.kicker{color:#d8b56a;font-size:16px;margin:0 0 14px}
+.frame{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;border:3px solid #c99a45;box-shadow:0 30px 60px -20px #000a;aspect-ratio:4/5;max-height:640px;justify-self:center;width:min(100%,500px)}
+.frame img{width:100%;height:100%;object-fit:cover;animation:glow 9s ease-in-out infinite alternate}
+@keyframes glow{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+@media(prefers-reduced-motion:reduce){.frame img{animation:none}html{scroll-behavior:auto}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;padding:0;list-style:none}
+.chips li{border:1px solid #ffffff33;border-radius:999px;padding:6px 14px;font-size:14px;color:#e8dcc2}
+/* section heads */
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
+.head .lede{margin:0}
+/* collection cards */
+.grid{display:grid;gap:22px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:span 8}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--line)}
+.card.wide .ph{aspect-ratio:auto;height:100%;min-height:300px}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover img{transform:scale(1.04)}
+.card .tx{padding:20px 22px 24px}
+.card p{margin:8px 0 0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--ink)}
+.card.wide{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.card.wide .tx{align-self:center;padding:28px}
+.alt{background:light-dark(#f2eadb,#10221b)}
+/* brass aisle */
+.brass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.brass .card{grid-column:auto}
+.brass .card .ph{aspect-ratio:1}
+/* gifting */
+.gift{background:var(--green);color:#f4ead6}
+.gift .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.gift img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%;border:3px solid #c99a45}
+.gift p{color:#dccfb4}
+.gift ul{padding:0;list-style:none;margin:24px 0 30px;display:grid;gap:12px}
+.gift li{display:flex;gap:12px;align-items:baseline}
+.gift li::before{content:"";flex:none;width:10px;height:10px;transform:rotate(45deg);background:#d6aa55;translate:0 -2px}
+/* gallery */
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,30%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal figure{margin:0;scroll-snap-align:start;border-radius:14px;overflow:hidden;aspect-ratio:3/4;background:var(--line)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.galnav{display:flex;gap:10px}
+.galnav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.story img{border-radius:18px;width:100%;aspect-ratio:16/10;object-fit:cover}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.values div{border-top:2px solid var(--gold);padding-top:12px}
+.values b{font:20px Marcellus,serif;display:block;margin-bottom:4px}
+.values span{color:var(--soft);font-size:15px}
+.promise{text-align:center;font:clamp(28px,4vw,44px)/1.2 Marcellus,serif;color:var(--gold);max-width:24ch;margin:0 auto}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Jost,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:110px;resize:vertical}
+#ok{display:none;padding:14px;border-radius:10px;background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.info{display:grid;gap:18px;margin-top:26px}
+.info div{display:grid;gap:2px}
+.info b{font-weight:600}
+.info span{color:var(--soft)}
+footer{background:#0b1f18;color:#cbbfa5;padding:40px max(5vw,18px) 28px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
+footer a{text-decoration:none;color:#e6d9bb}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer small{display:block;width:100%;border-top:1px solid #ffffff1a;padding-top:18px;color:#8f8672}
+.info a{color:var(--soft)}
+.wa-inline{margin-top:26px;background:#1f9d55;color:#fff}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 18px 0 13px;border-radius:999px;background:#25d366;color:#fff;text-decoration:none;font-weight:600;box-shadow:0 10px 28px -8px #0008}
+.wa-float:hover{background:#1ebe5b}
+.fcol{display:grid;gap:8px}
+.policy{min-height:70vh}
+.doc{max-width:780px;margin:0 auto}
+.doc h1{font-size:clamp(34px,5vw,48px);margin:18px 0 6px}
+.doc h2{font:22px Marcellus,serif;margin:32px 0 8px}
+.doc p,.doc li{color:var(--ink)}
+.doc ul{padding-left:22px;display:grid;gap:6px}
+.doc a{color:var(--gold)}
+.upd{color:var(--soft);font-size:14px}
+.back{display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+@media(max-width:600px){.wa-float span{display:none}.wa-float{padding:0;width:58px;justify-content:center}}
+@media(max-width:900px){
+ .hero .wrap,.gift .wrap,.story .wrap,.contact .wrap,.head{grid-template-columns:minmax(0,1fr)}
+ .card,.card.wide{grid-column:span 6}.card.wide{grid-template-columns:minmax(0,1fr)}
+ .card.wide .ph{min-height:0;aspect-ratio:16/10}
+ .brass{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .gal{grid-auto-columns:minmax(220px,45%)}
+}
+@media(max-width:600px){
+ .nav nav{width:100%;overflow-x:auto;flex-wrap:nowrap}.nav nav a{flex:none}
+ .nav .btn{display:none}
+ .card,.card.wide{grid-column:span 12}
+ .brass,.values,.row{grid-template-columns:minmax(0,1fr)}
+ .frame{border-radius:140px 140px 16px 16px}
+ .gal{grid-auto-columns:78%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="nav">
+  <a class="logo" href="#top" aria-label="Sathya Heritage home">
+   <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c3 6 9 8 9 15a9 9 0 0 1-18 0c0-7 6-9 9-15z" fill="#d6aa55"/><path d="M8 30h24l-3 6H11z" fill="#d6aa55"/><circle cx="20" cy="19" r="3" fill="#163d31"/></svg>
+   <div><span>Sathya Heritage</span><small>and Gifts Trading WLL · Qatar</small></div>
+  </a>
+  <nav aria-label="Main">
+   <a href="#clothing">Sarees &amp; Ethnic Wear</a>
+   <a href="#brass">Brass Collections</a>
+   <a href="#gifting">Gifting</a>
+   <a href="#about">About</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <a class="btn" href="#contact">Enquire</a>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <p class="kicker">Sathya Heritage and Gifts Trading</p>
+   <h1>Tradition in every detail. Elegance in every collection.</h1>
+   <p>The timeless beauty of Indian traditions, brought together with the elegance of modern living – sarees and ethnic wear, handcrafted brass for kitchen, table and home, and gifts that create lasting connections.</p>
+   <div class="cta">
+    <a class="btn" href="#clothing">Explore collections</a>
+    <a class="btn ghost" href="#gifting">Corporate gifting</a>
+   </div>
+   <ul class="chips"><li>Mul cotton, linen &amp; silk sarees</li><li>Brass kitchen &amp; dining</li><li>Lamps, urulis &amp; idols</li><li>Return &amp; corporate gifts</li></ul>
+  </div>
+  <div class="frame"><img src="img/decor.jpg" alt="Brass peacock, elephant, lotus diya, lanterns and urli arranged on a wooden stand with green silk"></div>
+ </div>
+</section>
+<div class="border" role="presentation"></div>
+
+<section class="band" id="clothing">
+ <div class="wrap">
+  <div class="head">
+   <h2>Traditional sarees &amp; ethnic wear</h2>
+   <p class="lede">Soft everyday weaves to festive silks, with the blouses, salwar sets and nightwear to complete the wardrobe.</p>
+  </div>
+  <div class="grid" id="cloth"></div>
+ </div>
+</section>
+
+<section class="band alt" id="brass">
+ <div class="wrap">
+  <div class="head">
+   <h2>Brass &amp; heritage collections</h2>
+   <p class="lede">Traditional brass that blends heritage with everyday use – for the kitchen, the dining table and every corner of the home.</p>
+  </div>
+  <div class="brass" id="brassList"></div>
+ </div>
+</section>
+<div class="border" role="presentation"></div>
+
+<section class="gift band" id="gifting">
+ <div class="wrap">
+  <img src="img/gift-box.jpg" alt="Brass tumbler and dabara set in a blue gift box with a gold-flecked ribbon">
+  <div>
+   <p class="kicker">Gifting &amp; corporate collections</p>
+   <h2>Gifts that carry a story</h2>
+   <p>Thoughtfully curated brass gift collections for festive occasions, celebrations and corporate gifting – presented beautifully and ready to give.</p>
+   <ul>
+    <li>Festive and traditional gift sets</li>
+    <li>Return gifts for weddings, poojas and functions</li>
+    <li>Corporate gifting for teams, clients and events</li>
+   </ul>
+   <a class="btn" href="#contact" data-pick="Gifting & Corporate Collections">Request a gifting quote</a>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="head">
+   <h2>From our collections</h2>
+   <div class="galnav" style="justify-self:end"><button type="button" id="prev" aria-label="Previous">&#8592;</button><button type="button" id="next" aria-label="Next">&#8594;</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Gallery"></div>
+ </div>
+</section>
+
+<section class="story band alt" id="about">
+ <div class="wrap">
+  <img src="img/kitchen.jpg" alt="Hammered brass cookware – kadai, pots, tawa and serving pan – in a sunlit kitchen">
+  <div>
+   <p class="kicker" style="color:var(--gold)">About us</p>
+   <h2>Welcome to Sathya Heritage and Gifts Trading</h2>
+   <p>At Sathya Heritage and Gifts Trading, we bring together the timeless beauty of Indian traditions and the elegance of modern living.</p>
+   <p>Our journey is inspired by a passion for preserving heritage, celebrating craftsmanship and bringing thoughtfully selected products to our customers. From beautiful sarees and ethnic wear to traditional brass collections and elegant gifting essentials, we aim to make every purchase special.</p>
+   <div class="values">
+    <div><b>Every product</b><span>carries a story</span></div>
+    <div><b>Every tradition</b><span>holds a value</span></div>
+    <div><b>Every gift</b><span>creates a memorable connection</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <p class="promise">Tradition in Every Detail. Elegance in Every Collection.</p>
+</section>
+<div class="border" role="presentation"></div>
+
+<section class="contact band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2>Visit or enquire</h2>
+   <p class="lede">Looking for a particular saree, a brass set for your home or gifts for an occasion? Send us a note and our team will get back to you.</p>
+   <div class="info">
+    <div><b>Phone &amp; WhatsApp</b><a href="tel:+97433034939">+974 3303 4939</a></div>
+    <div><b>Email</b><a href="mailto:shgt258589@gmail.com">shgt258589@gmail.com</a></div>
+    <div><b>Location</b><span>Doha, Qatar</span></div>
+    <div><b>We help with</b><span>Retail purchases, bulk orders, return gifts and corporate gifting</span></div>
+   </div>
+   <a class="btn wa-inline" href="https://wa.me/97433034939?text=Hello%20Sathya%20Heritage%2C%20I%27d%20like%20to%20know%20more%20about%20your%20collections." target="_blank" rel="noopener">Chat on WhatsApp</a>
+  </div>
+  <form id="f" novalidate>
+   <div class="row">
+    <label for="n">Name<input id="n" name="name" autocomplete="name" required></label>
+    <label for="p">Phone or WhatsApp<input id="p" name="phone" type="tel" autocomplete="tel" required></label>
+   </div>
+   <label for="c">Interested in<select id="c" name="collection"></select></label>
+   <label for="m">Message<textarea id="m" name="message" placeholder="Colours, quantities, occasion, delivery date…"></textarea></label>
+   <button class="btn" type="submit">Send enquiry on WhatsApp</button>
+   <div id="ok" role="status"></div>
+   <small style="color:var(--soft)">By sending an enquiry you agree to our <a href="#privacy">Privacy Policy</a>.</small>
+  </form>
+ </div>
+</section>
+</main>
+
+<div id="legal">
+ <section class="policy band" id="terms" hidden>
+  <div class="doc">
+   <a class="back" href="#top">&#8592; Back to home</a>
+   <h1>Terms &amp; Conditions</h1>
+   <p class="upd">Last updated: <span class="upd-d"></span></p>
+   <p>These Terms &amp; Conditions govern your use of the website sathyaheritage.qa and any purchase made from Sathya Heritage and Gifts Trading WLL (Commercial Registration No. 258589), Doha, State of Qatar ("we", "us", "our"). By using this website or placing an order, you agree to these terms.</p>
+   <h2>1. Products and descriptions</h2>
+   <p>We make every effort to display our sarees, ethnic wear and brass products accurately. Handwoven textiles and handcrafted brass may show small variations in colour, weave, finish, size and weight; these are natural features of traditional craftsmanship and are not defects. Colours may also appear slightly different depending on your screen.</p>
+   <h2>2. Orders and availability</h2>
+   <p>All orders are subject to availability and confirmation by us. We may decline or cancel an order, for example if a product is out of stock or a pricing error has occurred; in that case any amount paid will be refunded in full.</p>
+   <h2>3. Prices and payment</h2>
+   <p>Prices are shown in Qatari Riyals (QAR) unless stated otherwise and may change without notice. The price that applies is the one confirmed at the time of your order. Payment must be received in full before dispatch, unless agreed otherwise for corporate or bulk orders.</p>
+   <h2>4. Delivery</h2>
+   <p>We deliver within Qatar. Delivery timelines shared at the time of order are estimates. Please check your order on delivery and inform us within 48 hours of any damage, missing items or wrong items.</p>
+   <h2>5. Custom, bulk and corporate orders</h2>
+   <p>Personalised items, stitched blouses, return gifts and corporate gift orders are prepared to your requirements. Quantities, designs, packaging, timelines and any advance payment will be confirmed in writing (including by WhatsApp or email) before production. Once confirmed, such orders cannot be cancelled except as agreed with us.</p>
+   <h2>6. Returns and refunds</h2>
+   <p>Returns, exchanges and refunds are handled according to our <a href="#refund">Refund Policy</a>.</p>
+   <h2>7. Care of products</h2>
+   <p>Brass naturally tarnishes over time and requires regular cleaning. Silk and delicate fabrics should be dry-cleaned or washed as advised. We are not responsible for damage caused by improper use, cleaning or care.</p>
+   <h2>8. Intellectual property</h2>
+   <p>All content on this website, including text, photographs, logos and design, belongs to Sathya Heritage and Gifts Trading WLL and may not be copied or used without our written permission.</p>
+   <h2>9. Limitation of liability</h2>
+   <p>To the extent permitted by law, our liability for any order is limited to the value of the products purchased. We are not liable for indirect or consequential losses.</p>
+   <h2>10. Governing law</h2>
+   <p>These terms are governed by the laws of the State of Qatar, and any dispute will be subject to the jurisdiction of the courts of Qatar.</p>
+   <h2>11. Contact</h2>
+   <p class="ct"></p>
+  </div>
+ </section>
+
+ <section class="policy band" id="privacy" hidden>
+  <div class="doc">
+   <a class="back" href="#top">&#8592; Back to home</a>
+   <h1>Privacy Policy</h1>
+   <p class="upd">Last updated: <span class="upd-d"></span></p>
+   <p>Sathya Heritage and Gifts Trading WLL (CR No. 258589) respects your privacy. This policy explains what personal information we collect through sathyaheritage.qa, WhatsApp, phone and email, and how we use and protect it, in line with the applicable laws of the State of Qatar, including Law No. 13 of 2016 on Personal Data Privacy Protection.</p>
+   <h2>1. Information we collect</h2>
+   <ul><li>Your name, phone or WhatsApp number and email address</li><li>Delivery address and order details</li><li>Messages and enquiries you send us</li><li>Basic technical data such as browser type and pages visited, if analytics are used</li></ul>
+   <h2>2. How we use it</h2>
+   <ul><li>To respond to enquiries and prepare quotations</li><li>To process, deliver and support your orders</li><li>To manage returns, exchanges and refunds</li><li>To share offers and new collections, only where you have agreed; you can opt out at any time</li><li>To meet legal and accounting obligations</li></ul>
+   <h2>3. Sharing your information</h2>
+   <p>We do not sell or rent your personal information. We share it only with service providers who help us run our business, such as delivery companies and payment providers, and only as needed to complete your order, or where required by law.</p>
+   <h2>4. Payments</h2>
+   <p>Card payments, where offered, are handled by secure third-party payment providers. We do not store your full card details.</p>
+   <h2>5. Data security and retention</h2>
+   <p>We take reasonable steps to protect your information against loss, misuse and unauthorised access. We keep it only as long as needed for the purposes above or as required by law.</p>
+   <h2>6. Cookies</h2>
+   <p>This website may use essential cookies to work properly and, where enabled, analytics cookies to understand how visitors use the site. You can control cookies in your browser settings.</p>
+   <h2>7. Your rights</h2>
+   <p>You may ask to access, correct or delete your personal information, or withdraw consent to marketing, by contacting us using the details below.</p>
+   <h2>8. Changes to this policy</h2>
+   <p>We may update this policy from time to time. The latest version will always be available on this page.</p>
+   <h2>9. Contact</h2>
+   <p class="ct"></p>
+  </div>
+ </section>
+
+ <section class="policy band" id="refund" hidden>
+  <div class="doc">
+   <a class="back" href="#top">&#8592; Back to home</a>
+   <h1>Refund &amp; Return Policy</h1>
+   <p class="upd">Last updated: <span class="upd-d"></span></p>
+   <p>We want you to love every saree, brass piece and gift from Sathya Heritage and Gifts Trading WLL. If something is not right, this policy explains how returns, exchanges and refunds work.</p>
+   <h2>1. Damaged, defective or wrong items</h2>
+   <p>Please inform us within 48 hours of delivery by WhatsApp or email, with your order details and clear photos or a short video of the item and packaging. Once verified, we will offer a replacement, exchange or full refund at no extra cost.</p>
+   <h2>2. Returns and exchanges</h2>
+   <p>Eligible items may be returned or exchanged within 7 days of delivery, provided they are:</p>
+   <ul><li>Unused, unwashed and unaltered</li><li>In original condition with all tags, labels and packaging</li><li>Accompanied by the invoice or proof of purchase</li></ul>
+   <h2>3. Items that cannot be returned</h2>
+   <ul><li>Stitched, altered or custom-made blouses and garments</li><li>Sarees where the blouse piece has been cut or the fall has been attached</li><li>Nightwear, for hygiene reasons</li><li>Personalised, engraved or custom-packed gifts</li><li>Bulk, return-gift and corporate orders made to order</li><li>Items bought on sale or clearance, unless damaged or defective</li><li>Brass items that have been used, washed or polished after delivery</li></ul>
+   <h2>4. Natural variations</h2>
+   <p>Slight differences in colour, weave, finish or weight in handwoven textiles and handcrafted brass are natural and are not considered defects.</p>
+   <h2>5. Refunds</h2>
+   <p>After the returned item is received and inspected, we will confirm approval. Approved refunds are made to the original payment method, or by bank transfer for cash payments, within 7 to 14 working days. Delivery charges are non-refundable unless the item was damaged, defective or incorrect. Where preferred, we can issue store credit instead.</p>
+   <h2>6. Return delivery</h2>
+   <p>For change-of-mind returns, the customer is responsible for return delivery costs. For damaged, defective or wrong items, we will arrange collection at our cost.</p>
+   <h2>7. Order cancellations</h2>
+   <p>Ready-stock orders can be cancelled for a full refund before dispatch. Custom and corporate orders can be cancelled only before production begins; advance payments for materials already purchased may not be refundable.</p>
+   <h2>8. Contact</h2>
+   <p class="ct"></p>
+  </div>
+ </section>
+</div>
+
+<a class="wa-float" href="https://wa.me/97433034939?text=Hello%20Sathya%20Heritage%2C%20I%27d%20like%20to%20know%20more%20about%20your%20collections." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+ <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
+ <span>WhatsApp us</span>
+</a>
+
+<footer>
+ <div class="wrap">
+  <div><div style="font:24px Marcellus,serif;color:#f4ead6">Sathya Heritage</div><div>and Gifts Trading WLL · Doha, Qatar</div><div>CR No. 258589</div></div>
+  <div class="fcol"><a href="tel:+97433034939">+974 3303 4939</a><a href="mailto:shgt258589@gmail.com">shgt258589@gmail.com</a><a href="https://wa.me/97433034939" target="_blank" rel="noopener">WhatsApp</a></div>
+  <div class="fcol"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div>
+  <nav aria-label="Footer"><a href="#clothing">Sarees</a><a href="#brass">Brass</a><a href="#gifting">Gifting</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <small>© <span id="yr"></span> Sathya Heritage and Gifts Trading WLL · CR No. 258589. All rights reserved.</small>
+ </div>
+</footer>
+
+<script>
+{
+const cloth=[
+ {t:"Sarees",img:"sarees.jpg",wide:1,d:"Mul cotton, linen and silk – from soft everyday drapes to festive silks for celebrations.",tags:["Mul cotton sarees","Linen sarees","Silk sarees"],alt:"Navy, mustard, sage and ivory sarees draped over a stone plinth"},
+ {t:"Blouses",img:"blouse.jpg",d:"Stylish and elegant blouse collections to complement traditional and modern sarees.",alt:"Wine purple silk blouse with bead and zardosi embroidery"},
+ {t:"Salwar Collections",img:"salwar.jpg",d:"Beautiful ethnic wear combining comfort, style and traditional charm.",alt:"Bottle green salwar suit with gold embroidered yoke and woven dupatta"},
+ {t:"Nightwear",img:"nightwear.jpg",d:"Comfortable and breathable nightwear for relaxed everyday comfort.",alt:"Pink floral cotton nightgown"}
+];
+const sareeTypes=[["Mul Cotton Sarees","Soft, lightweight and breathable sarees combining everyday comfort with traditional elegance."],["Linen Sarees","Elegant sarees with natural textures, perfect for graceful everyday and occasion wear."],["Silk Sarees","Beautiful traditional silk sarees, perfect for festive occasions and celebrations."]];
+const brass=[
+ {t:"Brass Kitchenware",img:"kitchen.jpg",d:"Traditional brass kitchen essentials blending heritage and functionality – cookware, storage containers and kitchen essentials.",alt:"Hammered brass pots and kadai"},
+ {t:"Brass Dining & Cutlery",img:"dining.jpg",d:"Elegant brass dining accessories and tableware for a traditional dining experience – plates, tumblers and serving essentials.",alt:"Engraved brass plates, tumblers, bowls and serving pots"},
+ {t:"Brass Home Décor",img:"decor.jpg",d:"Beautiful brass decorative pieces adding warmth and timeless elegance to your home – lamps, urulis, idols and more.",alt:"Brass peacock, elephant, lamps and lanterns"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+$("cloth").innerHTML=cloth.map(c=>`<article class="card${c.wide?" wide":""}">
+ <div class="ph"><img src="img/${c.img}" alt="${esc(c.alt)}"></div>
+ <div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${c.wide?`<div style="display:grid;gap:12px;margin-top:16px">${sareeTypes.map(s=>`<div><b>${esc(s[0])}</b><div style="color:var(--soft);font-size:15px">${esc(s[1])}</div></div>`).join("")}</div>`:""}</div></article>`).join("");
+$("brassList").innerHTML=brass.map(c=>`<article class="card"><div class="ph"><img src="img/${c.img}" alt="${esc(c.alt)}"></div><div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></article>`).join("");
+const gal=[...cloth,...brass,{img:"gift-box.jpg",alt:"Brass gift set in a blue box"}];
+$("gal").innerHTML=gal.map(g=>`<figure><img src="img/${g.img}" alt="${esc(g.alt)}"></figure>`).join("");
+const step=d=>{const g=$("gal");g.scrollBy({left:d*g.clientWidth*.8,behavior:"smooth"})};
+$("prev").addEventListener("click",()=>step(-1));$("next").addEventListener("click",()=>step(1));
+$("gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}});
+const opts=["Mul Cotton Sarees","Linen Sarees","Silk Sarees","Blouses","Nightwear","Salwar Collections","Brass Kitchenware","Brass Dining & Cutlery","Brass Home Décor","Gifting & Corporate Collections"];
+$("c").innerHTML=opts.map(o=>`<option>${esc(o)}</option>`).join("");
+document.querySelectorAll("[data-pick]").forEach(a=>a.addEventListener("click",()=>{$("c").value=a.dataset.pick}));
+$("f").addEventListener("submit",e=>{e.preventDefault();const ok=$("ok");
+ const n=$("n").value.trim(),p=$("p").value.trim();
+ if(!n||!p){ok.style.display="block";ok.textContent="Please add your name and a phone or WhatsApp number so we can reach you.";return}
+ const msg=`Hello Sathya Heritage,\nName: ${n}\nPhone: ${p}\nInterested in: ${$("c").value}\n${$("m").value.trim()}`;
+ const url="https://wa.me/97433034939?text="+encodeURIComponent(msg);
+ ok.style.display="block";ok.innerHTML=`Thank you, ${esc(n)}. <a href="${url}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Tap here to send your enquiry on WhatsApp</a>, or call +974 3303 4939.`;});
+$("yr").textContent=new Date().getFullYear();
+const today=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"});
+document.querySelectorAll(".upd-d").forEach(s=>s.textContent=today);
+document.querySelectorAll(".ct").forEach(c=>c.innerHTML='Sathya Heritage and Gifts Trading WLL<br>CR No. 258589, Doha, State of Qatar<br>Phone / WhatsApp: <a href="tel:+97433034939">+974 3303 4939</a><br>Email: <a href="mailto:shgt258589@gmail.com">shgt258589@gmail.com</a>');
+const pages=["terms","privacy","refund"],main=document.querySelector("main");
+const route=()=>{const h=location.hash.slice(1),pol=pages.includes(h);
+ main.hidden=pol;pages.forEach(p=>$(p).hidden=p!==h);
+ if(pol){scrollTo(0,0)}else if(h){const t=$(h);if(t)requestAnimationFrame(()=>t.scrollIntoView())}};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
