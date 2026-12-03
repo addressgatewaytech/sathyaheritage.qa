@@ -65,6 +65,29 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .pillars{display:flex;justify-content:center;gap:10px 26px;flex-wrap:wrap;padding:22px 18px;background:var(--bg2);border-bottom:1px solid var(--line)}
 .pillars span{font:500 15px Cinzel,serif;letter-spacing:.1em;color:light-dark(var(--green),#e9dcb8)}
 .pillars i{color:var(--gold);font-style:normal}
+/* shop */
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 30px -24px #5a3d0a}
+.pics{position:relative}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:1;background:var(--bg2)}
+.strip::-webkit-scrollbar{display:none}
+.strip img{width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}
+.dots button{width:28px;height:28px;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::after{content:"";width:9px;height:9px;border-radius:50%;background:#fff9;box-shadow:0 0 0 1px #0003}
+.dots button[aria-current=true]::after{background:var(--goldl)}
+.badge{position:absolute;top:12px;left:12px;background:var(--green);color:#f6e9c8;font:500 12px Cinzel,serif;letter-spacing:.06em;padding:5px 10px;border-radius:999px}
+.prod .tx{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1;border-top:2px solid var(--goldl)}
+.prod h3{font-size:25px}
+.prod p{margin:0;color:var(--soft);font-size:15.5px}
+.prices{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.prices li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:4px 0}
+.prices b{white-space:nowrap;color:light-dark(var(--green),#efe2c2)}
+.prod label{font-size:13px}
+.prod select{min-height:44px}
+.order{margin-top:auto;background:#1f9d55;border-color:#1f9d55;color:#fff;gap:8px;width:100%}
+.order:hover{background:#178246}
+.order svg{flex:none}
 /* section heads */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
 .head .lede{margin:0}
@@ -171,6 +194,7 @@ footer small{display:block;width:100%;border-top:1px solid #ffffff1a;padding-top
    <div><img class="wm" src="img/sathya-wordmark.png" alt="Sathya" width="715" height="200"><small>Heritage and Gifts Trading</small></div>
   </a>
   <nav aria-label="Main">
+   <a href="#shop">Shop</a>
    <a href="#clothing">Sarees &amp; Ethnic Wear</a>
    <a href="#brass">Brass Collections</a>
    <a href="#gifting">Gifting</a>
@@ -193,6 +217,17 @@ footer small{display:block;width:100%;border-top:1px solid #ffffff1a;padding-top
  </div>
 </div>
 <div class="pillars" aria-hidden="true"><span>Tradition</span><i>◆</i><span>Elegance</span><i>◆</i><span>Timeless Gifts</span></div>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <div class="head">
+   <div><p class="kicker">New arrivals</p><h2>Shop our latest pieces</h2></div>
+   <p class="lede">Tap "Order on WhatsApp" on any product and your order message is ready to send – we'll confirm availability, delivery and payment with you directly.</p>
+  </div>
+  <div class="shop-grid" id="shopGrid"></div>
+ </div>
+</section>
+<div class="border" role="presentation"></div>
 
 <section class="band" id="clothing">
  <div class="wrap">
@@ -388,7 +423,7 @@ footer small{display:block;width:100%;border-top:1px solid #ffffff1a;padding-top
   <div><div class="fbrand"><img src="img/logo-mark.png" alt=""><img class="wm" src="img/sathya-wordmark-light.png" alt="Sathya" width="715" height="200"></div><div>Heritage and Gifts Trading WLL · Doha, Qatar</div><div>CR No. 258589</div></div>
   <div class="fcol"><a href="tel:+97433034939">+974 3303 4939</a><a href="mailto:shgt258589@gmail.com">shgt258589@gmail.com</a><a href="https://wa.me/97433034939" target="_blank" rel="noopener">WhatsApp</a></div>
   <div class="fcol"><a href="#terms">Terms &amp; Conditions</a><a href="#privacy">Privacy Policy</a><a href="#refund">Refund Policy</a></div>
-  <nav aria-label="Footer"><a href="#clothing">Sarees</a><a href="#brass">Brass</a><a href="#gifting">Gifting</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Footer"><a href="#shop">Shop</a><a href="#clothing">Sarees</a><a href="#brass">Brass</a><a href="#gifting">Gifting</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   <small>© <span id="yr"></span> Sathya Heritage and Gifts Trading WLL · CR No. 258589. All rights reserved.</small>
  </div>
 </footer>
@@ -412,6 +447,40 @@ const $=id=>document.getElementById(id);
 $("cloth").innerHTML=cloth.map(c=>`<article class="card${c.wide?" wide":""}">
  <div class="ph"><img src="img/${c.img}" alt="${esc(c.alt)}"></div>
  <div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${c.wide?`<div style="display:grid;gap:12px;margin-top:16px">${sareeTypes.map(s=>`<div><b>${esc(s[0])}</b><div style="color:var(--soft);font-size:15px">${esc(s[1])}</div></div>`).join("")}</div>`:""}</div></article>`).join("");
+const WA="97433034939";
+const shop=[
+ {n:"Tree of Life Brass Plate",cat:"Brass Dining",imgs:["plates-2.jpg","plates-1.jpg"],alt:"Tree of Life engraved brass plates",
+  d:"Gorgeous brass plates with an engraved Tree of Life – perfect for festive serving, traditional dining, pooja arrangements and elegant home décor. The golden finish adds a royal touch to every occasion.",
+  opts:[["Size No. 10",99],["Size No. 11",110],["Size No. 12",120]]},
+ {n:"Brass Tray & Tumbler Set",cat:"Brass Dining",imgs:["tray-tumbler-2.jpg","tray-tumbler-1.jpg","tray-tumbler-3.jpg"],alt:"Engraved brass tray with six brass tumblers",
+  d:"A beautiful engraved brass tray with brass tumblers – perfect for serving guests, festive dining and adding a royal touch to everyday moments. Not just serveware, a little piece of heritage for your home.",
+  opts:[["Big size brass tray",75],["Brass tumbler",59]]},
+ {n:"Mul Cotton Saree – Golden Stripes",cat:"Sarees",imgs:["mulcotton-gold-1.jpg"],alt:"Off-white mul cotton saree with golden stripes and mustard tassels",
+  d:"Golden grace that never goes out of style. Gorgeous golden stripes paired with rich mustard tassels – perfect for intimate celebrations, casual gatherings or whenever you want to make a graceful statement.",
+  opts:[["Saree",110]]},
+ {n:"Linen Saree – Checked with Pink Tassels",cat:"Sarees",imgs:["linen-check-1.jpg"],alt:"Cream, black and yellow checked linen saree with pink border and tassels",
+  d:"A breezy linen saree in bold cream, black and yellow checks, finished with a pink border and pom-pom tassels – easy, elegant everyday wear.",
+  opts:[["Saree",null]]},
+ {n:"Vintage Brass Car",cat:"Home Décor & Gifts",imgs:["brass-car-1.jpg","brass-car-2.jpg","brass-car-3.jpg"],alt:"Vintage brass car collectible",
+  d:"A beautiful vintage brass collectible with a touch of timeless luxury – perfect for kids' birthday gifts, elegant home décor and a classic brass collection.",
+  opts:[["Vintage brass car",139]]}
+];
+const price=v=>v==null?"Price on request":"QAR "+v;
+const waIcon='<svg viewBox="0 0 32 32" width="20" height="20" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6z"/></svg>';
+const waLink=(p,o)=>{const opt=p.opts[o];const lines=["Hello Sathya Heritage, I'd like to order:",`*${p.n}*`+(p.opts.length>1?` – ${opt[0]}`:""),`Price: ${price(opt[1])}`,"Quantity: 1","Please confirm availability and delivery."];return `https://wa.me/${WA}?text=`+encodeURIComponent(lines.join("\n"))};
+$("shopGrid").innerHTML=shop.map((p,i)=>`<article class="prod" data-i="${i}">
+ <div class="pics"><div class="strip" tabindex="0" aria-label="${esc(p.n)} photos">${p.imgs.map((m,j)=>`<img src="img/products/${m}" alt="${esc(p.alt)}${p.imgs.length>1?` – photo ${j+1}`:""}">`).join("")}</div>
+ <span class="badge">${esc(p.cat)}</span>
+ ${p.imgs.length>1?`<div class="dots">${p.imgs.map((_,j)=>`<button type="button" aria-label="Photo ${j+1}" aria-current="${j===0}" data-j="${j}"></button>`).join("")}</div>`:""}</div>
+ <div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+ <ul class="prices">${p.opts.map(o=>`<li><span>${esc(o[0])}</span><b>${esc(price(o[1]))}</b></li>`).join("")}</ul>
+ ${p.opts.length>1?`<label>Choose option<select class="opt">${p.opts.map((o,k)=>`<option value="${k}">${esc(o[0])} – ${esc(price(o[1]))}</option>`).join("")}</select></label>`:""}
+ <a class="btn order" href="${waLink(p,0)}" target="_blank" rel="noopener">${waIcon}Order on WhatsApp</a></div></article>`).join("");
+document.querySelectorAll(".prod").forEach(card=>{const p=shop[card.dataset.i],strip=card.querySelector(".strip"),dots=[...card.querySelectorAll(".dots button")];
+ const sel=card.querySelector(".opt");if(sel)sel.addEventListener("change",()=>{card.querySelector(".order").href=waLink(p,+sel.value)});
+ dots.forEach(d=>d.addEventListener("click",()=>strip.scrollTo({left:strip.clientWidth*d.dataset.j,behavior:"smooth"})));
+ strip.addEventListener("scroll",()=>{const k=Math.round(strip.scrollLeft/strip.clientWidth);dots.forEach((d,j)=>d.setAttribute("aria-current",j===k))},{passive:true});
+ strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){strip.scrollBy({left:(e.key==="ArrowRight"?1:-1)*strip.clientWidth,behavior:"smooth"});e.preventDefault()}});});
 $("brassList").innerHTML=brass.map(c=>`<article class="card"><div class="ph"><img src="img/${c.img}" alt="${esc(c.alt)}"></div><div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></article>`).join("");
 const gal=[...cloth,...brass,{img:"gift-box.jpg",alt:"Brass gift set in a blue box"}];
 $("gal").innerHTML=gal.map(g=>`<figure><img src="img/${g.img}" alt="${esc(g.alt)}"></figure>`).join("");
