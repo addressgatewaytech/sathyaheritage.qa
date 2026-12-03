@@ -88,6 +88,32 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 9
 .order{margin-top:auto;background:#1f9d55;border-color:#1f9d55;color:#fff;gap:8px;width:100%}
 .order:hover{background:#178246}
 .order svg{flex:none}
+/* product popup */
+.prod .pics,.prod h3{cursor:pointer}
+.view{background:none;border:0;padding:0;font:600 14px Jost,sans-serif;color:var(--gold);cursor:pointer;text-align:left;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.pm{position:fixed;inset:0;z-index:50;background:#0d1f14cc;backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.pm[hidden]{display:none}
+.pm-box{position:relative;background:var(--card);border:2px solid var(--goldl);border-radius:20px;width:min(1040px,100%);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;box-shadow:0 30px 80px -20px #000a;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pm-box{animation:none}}
+.pm-pics{background:var(--bg2);display:flex;flex-direction:column}
+.pm-main{position:relative;aspect-ratio:1;overflow:hidden}
+.pm-main img{width:100%;height:100%;object-fit:contain;background:var(--bg2)}
+.pm-nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid var(--goldl);background:#fffbefe6;color:var(--green);font-size:22px;cursor:pointer}
+.pm-nav.l{left:10px}.pm-nav.r{right:10px}
+.pm-th{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.pm-th button{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:none}
+.pm-th button[aria-current=true]{border-color:var(--gold)}
+.pm-th img{width:100%;height:100%;object-fit:cover}
+.pm-tx{padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:14px}
+.pm-tx .badge{position:static;align-self:flex-start}
+.pm-tx h2{font-size:clamp(30px,3.6vw,40px)}
+.pm-tx p{margin:0;color:var(--soft)}
+.pm-x{position:absolute;top:10px;right:10px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+.pm-more{display:flex;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.pm-more button{background:none;border:0;color:var(--gold);font:600 14px Jost,sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+body.lock{overflow:hidden}
+@media(max-width:760px){.pm{place-items:start center}.pm-box{grid-template-columns:minmax(0,1fr)}.pm-main{aspect-ratio:4/3}}
 /* section heads */
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-bottom:40px}
 .head .lede{margin:0}
@@ -413,6 +439,25 @@ footer small{display:block;width:100%;border-top:1px solid #ffffff1a;padding-top
  </section>
 </div>
 
+<div class="pm" id="pm" hidden role="dialog" aria-modal="true" aria-labelledby="pmT">
+ <div class="pm-box">
+  <button type="button" class="pm-x" id="pmX" aria-label="Close">&times;</button>
+  <div class="pm-pics">
+   <div class="pm-main"><img id="pmImg" alt=""><button type="button" class="pm-nav l" id="pmPrev" aria-label="Previous photo">&#8249;</button><button type="button" class="pm-nav r" id="pmNext" aria-label="Next photo">&#8250;</button></div>
+   <div class="pm-th" id="pmTh"></div>
+  </div>
+  <div class="pm-tx">
+   <span class="badge" id="pmCat"></span>
+   <h2 id="pmT"></h2>
+   <p id="pmD"></p>
+   <ul class="prices" id="pmPr"></ul>
+   <label id="pmOptL">Choose option<select id="pmOpt"></select></label>
+   <a class="btn order" id="pmOrder" target="_blank" rel="noopener">Order on WhatsApp</a>
+   <div class="pm-more"><button type="button" id="pmPrevP">&#8592; Previous product</button><button type="button" id="pmNextP">Next product &#8594;</button></div>
+  </div>
+ </div>
+</div>
+
 <a class="wa-float" href="https://wa.me/97433034939?text=Hello%20Sathya%20Heritage%2C%20I%27d%20like%20to%20know%20more%20about%20your%20collections." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
  <span>WhatsApp us</span>
@@ -473,6 +518,7 @@ $("shopGrid").innerHTML=shop.map((p,i)=>`<article class="prod" data-i="${i}">
  <span class="badge">${esc(p.cat)}</span>
  ${p.imgs.length>1?`<div class="dots">${p.imgs.map((_,j)=>`<button type="button" aria-label="Photo ${j+1}" aria-current="${j===0}" data-j="${j}"></button>`).join("")}</div>`:""}</div>
  <div class="tx"><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>
+ <button type="button" class="view">View details</button>
  <ul class="prices">${p.opts.map(o=>`<li><span>${esc(o[0])}</span><b>${esc(price(o[1]))}</b></li>`).join("")}</ul>
  ${p.opts.length>1?`<label>Choose option<select class="opt">${p.opts.map((o,k)=>`<option value="${k}">${esc(o[0])} – ${esc(price(o[1]))}</option>`).join("")}</select></label>`:""}
  <a class="btn order" href="${waLink(p,0)}" target="_blank" rel="noopener">${waIcon}Order on WhatsApp</a></div></article>`).join("");
@@ -481,6 +527,33 @@ document.querySelectorAll(".prod").forEach(card=>{const p=shop[card.dataset.i],s
  dots.forEach(d=>d.addEventListener("click",()=>strip.scrollTo({left:strip.clientWidth*d.dataset.j,behavior:"smooth"})));
  strip.addEventListener("scroll",()=>{const k=Math.round(strip.scrollLeft/strip.clientWidth);dots.forEach((d,j)=>d.setAttribute("aria-current",j===k))},{passive:true});
  strip.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){strip.scrollBy({left:(e.key==="ArrowRight"?1:-1)*strip.clientWidth,behavior:"smooth"});e.preventDefault()}});});
+
+let cur=0,ci=0,lastFocus=null;const pm=$("pm");
+const showImg=()=>{const p=shop[cur];$("pmImg").src="img/products/"+p.imgs[ci];$("pmImg").alt=p.alt+(p.imgs.length>1?` – photo ${ci+1}`:"");
+ [...$("pmTh").children].forEach((b,j)=>b.setAttribute("aria-current",j===ci));$("pmPrev").hidden=$("pmNext").hidden=p.imgs.length<2};
+const openP=(i,sel)=>{cur=(i+shop.length)%shop.length;ci=0;const p=shop[cur];
+ $("pmCat").textContent=p.cat;$("pmT").textContent=p.n;$("pmD").textContent=p.d;
+ $("pmPr").innerHTML=p.opts.map(o=>`<li><span>${esc(o[0])}</span><b>${esc(price(o[1]))}</b></li>`).join("");
+ $("pmOpt").innerHTML=p.opts.map((o,k)=>`<option value="${k}">${esc(o[0])} – ${esc(price(o[1]))}</option>`).join("");
+ $("pmOpt").value=String(sel||0);$("pmOptL").hidden=p.opts.length<2;
+ $("pmOrder").innerHTML=waIcon+"Order on WhatsApp";$("pmOrder").href=waLink(p,sel||0);
+ $("pmTh").innerHTML=p.imgs.length>1?p.imgs.map((m,j)=>`<button type="button" data-j="${j}" aria-label="Photo ${j+1}"><img src="img/products/${m}" alt=""></button>`).join(""):"";
+ showImg();if(pm.hidden){lastFocus=document.activeElement;pm.hidden=false;document.body.classList.add("lock")}$("pmX").focus()};
+const closeP=()=>{pm.hidden=true;document.body.classList.remove("lock");if(lastFocus)lastFocus.focus()};
+$("pmX").addEventListener("click",closeP);
+pm.addEventListener("click",e=>{if(e.target===pm)closeP()});
+$("pmTh").addEventListener("click",e=>{const b=e.target.closest("button");if(b){ci=+b.dataset.j;showImg()}});
+$("pmPrev").addEventListener("click",()=>{ci=(ci-1+shop[cur].imgs.length)%shop[cur].imgs.length;showImg()});
+$("pmNext").addEventListener("click",()=>{ci=(ci+1)%shop[cur].imgs.length;showImg()});
+$("pmPrevP").addEventListener("click",()=>openP(cur-1));$("pmNextP").addEventListener("click",()=>openP(cur+1));
+$("pmOpt").addEventListener("change",()=>{$("pmOrder").href=waLink(shop[cur],+$("pmOpt").value)});
+document.addEventListener("keydown",e=>{if(pm.hidden)return;if(e.key==="Escape")closeP();
+ if(e.key==="ArrowRight"&&shop[cur].imgs.length>1){ci=(ci+1)%shop[cur].imgs.length;showImg()}
+ if(e.key==="ArrowLeft"&&shop[cur].imgs.length>1){ci=(ci-1+shop[cur].imgs.length)%shop[cur].imgs.length;showImg()}
+ if(e.key==="Tab"){const f=[...pm.querySelectorAll("button:not([hidden]),a,select")].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){z.focus();e.preventDefault()}else if(!e.shiftKey&&document.activeElement===z){a.focus();e.preventDefault()}}});
+$("shopGrid").addEventListener("click",e=>{if(e.target.closest(".order,select,label,.dots"))return;const card=e.target.closest(".prod");if(!card)return;
+ if(e.target.closest(".pics,h3,.view")){const sel=card.querySelector(".opt");openP(+card.dataset.i,sel?+sel.value:0)}});
 $("brassList").innerHTML=brass.map(c=>`<article class="card"><div class="ph"><img src="img/${c.img}" alt="${esc(c.alt)}"></div><div class="tx"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p></div></article>`).join("");
 const gal=[...cloth,...brass,{img:"gift-box.jpg",alt:"Brass gift set in a blue box"}];
 $("gal").innerHTML=gal.map(g=>`<figure><img src="img/${g.img}" alt="${esc(g.alt)}"></figure>`).join("");
